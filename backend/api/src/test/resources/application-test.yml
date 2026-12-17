@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:msl_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-test.sql
+
+msl:
+  jwt:
+    secret: test-jwt-secret-key-for-msl-studio-integration-tests-2026-32bytes
+    expiration-seconds: 1800
+    issuer: msl-studio-api
+  admin:
+    api-key: test-admin-key-12345
+  dev:
+    allow-mock-integrity: true
+    allow-mock-billing: true
+    allow-mock-ai: true
+  google:
+    pubsub-verify-token: test-pubsub-secret
+  turnstile:
+    secret-key: ""
+  ai:
+    gemini-api-key: ""
+    default-daily-quota: 2
+    global-daily-alert-threshold: 100
+  telegram:
+    bot-token: ""
+    chat-id: ""

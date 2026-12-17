@@ -1,0 +1,10 @@
+<!-- Track B (아동 전용 앱) AndroidManifest.xml 필수 설정 -->
+<!-- Google Play Services가 자동 병합하는 AD_ID 권한을 명시적으로 제거 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+
+</manifest>

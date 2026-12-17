@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSL STUDIO — Kids Learning &amp; Action Games</title>
+  <meta name="description" content="MSL STUDIO (Mind · Story · Life) — QuizMath, QuizWord, 로지키즈, 일당백을 만드는 따뜻한 3D 모바일 앱·게임 스튜디오입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-dot"></span>
+      <span>MSL STUDIO</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about" data-i18n="navAbout">스튜디오 소개</a>
+      <a href="#apps" data-i18n="navApps">출시 앱 · 게임</a>
+      <a href="#support" data-i18n="navSupport">고객지원</a>
+      <a href="./delete-account.html" data-i18n="navDelete">계정 삭제</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="langToggle" class="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCENE 1: HERO 3D OPENING -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-stage">
+        <div class="hero-pill" data-i18n="heroBadge">✨ Mind · Story · Life — Warm 3D Mobile Studio</div>
+
+        <div class="logo-3d-wrapper">
+          <div id="logo3dCard" class="logo-3d-card">
+            <span class="float-orb orb-a"></span>
+            <span class="float-orb orb-b"></span>
+            <img src="./assets/msl-logo.png" alt="MSL STUDIO 3D Clay Logo" />
+          </div>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">
+          아이의 첫 배움부터 통쾌한 디펜스까지,<br />일상에 온기와 재미를 더합니다.
+        </h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          MSL STUDIO는 어린이 학습 앱(QuizMath · QuizWord · 로지키즈)과
+          액션 디펜스 게임(일당백)을 두 개의 안전 트랙으로 설계·운영하는 모바일 스튜디오입니다.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#apps" class="clay-btn clay-btn-primary" data-i18n="ctaExplore">앱 · 게임 둘러보기</a>
+          <a href="#support" class="clay-btn clay-btn-secondary" data-i18n="ctaSupport">보호자 안내 · 문의</a>
+        </div>
+
+        <div class="scroll-cue">
+          <div class="scroll-mouse"></div>
+          <span data-i18n="scrollHint">스크롤하여 MSL의 세계를 열어보세요</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: ABOUT MSL & DUAL WORLD -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ABOUT MSL STUDIO</span>
+          <h2 class="section-title" data-i18n="aboutTitle">따뜻한 마음으로 짓는 두 개의 세계</h2>
+          <p class="section-desc" data-i18n="aboutDesc">
+            유아·어린이용 학습 앱은 가족 정책(Track B)으로 안전하게 격리하고, 일반 게임(Track A)은 서버 무결성 검증으로 공정하게 운영합니다.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="clay-card pillar-card reveal-up">
+            <div class="pillar-badge pillar-m">M</div>
+            <h3>Mind</h3>
+            <p data-i18n="pillarM">자극적이지 않고 아이와 부모 모두가 안심할 수 있는 콘텐츠 설계</p>
+          </article>
+          <article class="clay-card pillar-card reveal-up">
+            <div class="pillar-badge pillar-s">S</div>
+            <h3>Story</h3>
+            <p data-i18n="pillarS">3D 동화 감성과 손끝에 감기는 타격감·상호작용을 담은 완성도</p>
+          </article>
+          <article class="clay-card pillar-card reveal-up">
+            <div class="pillar-badge pillar-l">L</div>
+            <h3>Life</h3>
+            <p data-i18n="pillarL">아이의 매일 학습 루틴부터 어른의 짧은 휴식까지 스며드는 앱</p>
+          </article>
+        </div>
+
+        <div class="dual-world-grid">
+          <article class="clay-card world-card world-kids reveal-up">
+            <span class="world-tag" data-i18n="kidsTag">🌱 Track B · For Kids (3 Apps)</span>
+            <h3 data-i18n="kidsTitle">호기심을 깨우는 안전한 첫 배움</h3>
+            <p data-i18n="kidsDesc">
+              QuizMath, QuizWord, 로지키즈까지 — 오프라인 친화 설계와 Google Play 가족 정책(Families Policy), 부모 보호 게이트를 철저히 지킵니다.
+            </p>
+            <ul class="world-points">
+              <li data-i18n="kidsP1">✔ 비맞춤형 G등급 안전 기준 &amp; 광고 ID(AD_ID) 미수집</li>
+              <li data-i18n="kidsP2">✔ 외부 링크 및 결제 전 부모 보호 게이트 적용</li>
+            </ul>
+          </article>
+
+          <article class="clay-card world-card world-games reveal-up">
+            <span class="world-tag" data-i18n="gamesTag">🛡️ Track A · Action &amp; Casual Games</span>
+            <h3 data-i18n="gamesTitle">지친 일상에 통쾌한 몰입을 더하는 플레이</h3>
+            <p data-i18n="gamesDesc">
+              단 한 대의 전차로 100배의 적군을 막아내는 '일당백(Defence)'을 시작으로, 공정한 랭킹과 쾌감 넘치는 모바일 게임을 선보입니다.
+            </p>
+            <ul class="world-points">
+              <li data-i18n="gamesP1">✔ 직관적인 한 손 조작과 전략적인 무장 분기 시스템</li>
+              <li data-i18n="gamesP2">✔ Google Play Integrity &amp; Play Billing 서버 검증 적용</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: PINNED 3D DEVICE SHOWCASE (4 REAL APPS) -->
+    <section id="apps" class="showcase-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">MSL LINEUP · 4 APPS</span>
+          <h2 class="section-title" data-i18n="appsTitle">MSL STUDIO의 앱과 게임</h2>
+          <p class="section-desc" data-i18n="appsDesc">
+            카드를 클릭하거나 스크롤하면 실제 앱 화면과 상세 정보를 바로 확인할 수 있습니다.
+          </p>
+          <div class="filter-bar" role="tablist" aria-label="App category filter">
+            <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">전체 (4)</button>
+            <button type="button" class="filter-pill" data-filter="kids" data-i18n="filterKids">어린이 학습 (3)</button>
+            <button type="button" class="filter-pill" data-filter="game" data-i18n="filterGame">게임 (1)</button>
+          </div>
+        </div>
+
+        <div class="showcase-layout" id="showcaseTrigger">
+          <div class="device-stage">
+            <div class="phone-3d" id="phone3d">
+              <div class="phone-notch"></div>
+              <div class="phone-screen" id="phoneScreen">
+                <div class="screen-header-mini">
+                  <span class="screen-emoji" id="screenIcon">🧮</span>
+                  <span class="screen-version-badge" id="screenVersion">v1.1.0</span>
+                </div>
+                <div class="screen-shot-frame" id="screenShotFrame">
+                  <img id="screenShotImg" src="./assets/apps/quizmath.png" alt="App screenshot preview" />
+                </div>
+                <div class="screen-meta">
+                  <h3 class="screen-app-title" id="screenTitle">QuizMath (어린이 수학 퀴즈)</h3>
+                  <p class="screen-app-sub" id="screenSub">지브리풍 3D 동화 공방 테마의 어린이 수학 퀴즈</p>
+                </div>
+                <span class="screen-status-pill" id="screenStatus">v1.1.0 · Android 출시 준비 중</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-cards" id="appCardsContainer">
+            <!-- Populated dynamically from data/apps.json -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: SUPPORT & API FORM -->
+    <section id="support" class="support-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">SUPPORT &amp; TRUST</span>
+          <h2 class="section-title" data-i18n="supportTitle">보호자 안내 및 고객지원</h2>
+          <p class="section-desc" data-i18n="supportDesc">
+            앱 이용 문의, 보호자 데이터 확인, 계정 삭제 요청은 보안 API 서버를 통해 빠르게 접수·처리됩니다.
+          </p>
+        </div>
+
+        <div class="support-grid">
+          <div class="clay-card support-info">
+            <div class="support-info-head">
+              <h3 data-i18n="trustTitle">투명한 정책과 빠른 응답</h3>
+              <span id="apiStatusBadge" class="api-status-badge">API 확인 중…</span>
+            </div>
+            <p data-i18n="trustDesc">
+              MSL STUDIO는 각 앱의 트랙(유아용/일반 게임)에 맞는 개별 Zero-JS 개인정보처리방침을 운영하며, 모든 문의는 안전하게 저장되어 담당자에게 즉시 전달됩니다.
+            </p>
+            <div class="quick-links" id="privacyQuickLinks">
+              <!-- Populated dynamically from apps.json -->
+            </div>
+          </div>
+
+          <form id="inquiryForm" class="clay-card inquiry-form-card">
+            <div class="form-group">
+              <label for="appSlug" data-i18n="formAppLabel">관련 앱 선택</label>
+              <select id="appSlug" name="appId" class="clay-input">
+                <option value="quizmath">QuizMath (어린이 수학 퀴즈)</option>
+                <option value="quizword">QuizWord (어린이 낱말 퀴즈)</option>
+                <option value="logikids">로지키즈 (LogicKids)</option>
+                <option value="defence">일당백 (Defence)</option>
+                <option value="general">스튜디오 일반 문의 (General)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inquiryType" data-i18n="formTypeLabel">문의 유형</label>
+              <select id="inquiryType" name="type" class="clay-input">
+                <option value="GENERAL_INQUIRY">일반 문의 / 개선 의견</option>
+                <option value="PARENT_SUPPORT">보호자 안내 / 아동 안전 문의</option>
+                <option value="BILLING_SUPPORT">결제 / 환불 문의</option>
+                <option value="BUG_REPORT">오류 제보</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="userEmail" data-i18n="formEmailLabel">회신 받을 이메일</label>
+              <input id="userEmail" name="email" type="email" required placeholder="parent@example.com" class="clay-input" />
+            </div>
+            <div class="form-group">
+              <label for="message" data-i18n="formMsgLabel">문의 내용</label>
+              <textarea id="message" name="message" rows="4" required placeholder="궁금한 점이나 개선 의견을 남겨주세요." class="clay-input"></textarea>
+            </div>
+            <button id="inquirySubmitBtn" type="submit" class="clay-btn clay-btn-primary" style="width: 100%;" data-i18n="formSubmit">
+              문의 보내기
+            </button>
+            <p id="formFeedback" class="form-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Google Play Organization & Korean Business Compliance) -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>MSL STUDIO (엠에스엘)</strong><br />
+        <!-- TODO: 실제 사업자 정보 및 D-U-N-S 영문 주소로 교체하세요 -->
+        대표자: 임민성 | 사업자등록번호: 000-00-00000 | 통신판매업신고: 제2026-경기수원-0000호<br />
+        주소: Gyeonggi-do, Republic of Korea | 공식 이메일: support@msl-studio.com<br />
+        © 2026 MSL STUDIO. All rights reserved.
+      </div>
+      <div class="footer-legal-links">
+        <a href="./apps/quizmath/privacy.html">QuizMath Privacy</a>
+        <a href="./apps/quizword/privacy.html">QuizWord Privacy</a>
+        <a href="./apps/logikids/privacy.html">LogicKids Privacy</a>
+        <a href="./apps/defence/privacy.html">Defence Privacy</a>
+        <a href="./delete-account.html">Delete Account</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+        <a href="./admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lenis Smooth Scroll & GSAP ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

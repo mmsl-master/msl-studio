@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSL STUDIO — Admin Console</title>
+  <style>
+    :root { --bg: #FFF9F0; --card: #FFFDF9; --ink: #3E2F25; --muted: #7C6657; --accent: #FF8A6B; --border: #EADBC9; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 20px 64px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { font-size: 1.5rem; }
+    .auth-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select, button { font-family: inherit; font-size: 0.9rem; border-radius: 10px; border: 1px solid var(--border); padding: 9px 12px; }
+    input, select { background: #FFF; color: var(--ink); }
+    button { background: var(--accent); color: #FFF; border: none; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #EFE3D5; color: var(--ink); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 22px; overflow-x: auto; }
+    .panel h2 { font-size: 1.12rem; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #F1E6D8; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: #F4E9DC; }
+    .pill.kids { background: #FFF0DB; color: #A65A2A; }
+    .pill.game { background: #E3F4FA; color: #246F84; }
+    .pill.warn { background: #FCE6E2; color: #B4382B; }
+    .pill.ok { background: #E4F6EA; color: #236F42; }
+    #msg { margin-bottom: 14px; font-weight: 700; font-size: 0.9rem; }
+    .mini-input { width: 70px; padding: 5px 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a href="./index.html" style="font-size:0.84rem;color:#B45D3A;font-weight:700;text-decoration:none;">← MSL STUDIO 홈</a>
+        <h1>MSL STUDIO 운영 콘솔 (Admin)</h1>
+      </div>
+      <div class="auth-bar">
+        <input id="apiUrlInput" type="text" placeholder="API Base URL" style="width:230px;" />
+        <input id="adminKeyInput" type="password" placeholder="X-Admin-Key 입력" style="width:220px;" />
+        <button id="connectBtn" type="button">연결 및 새로고침</button>
+      </div>
+    </header>
+
+    <div id="msg"></div>
+
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi"><div class="label">등록 앱</div><div class="val" id="kApps">-</div></div>
+      <div class="kpi"><div class="label">미처리 문의</div><div class="val" id="kInq">-</div></div>
+      <div class="kpi"><div class="label">대기 삭제요청</div><div class="val" id="kDel">-</div></div>
+      <div class="kpi"><div class="label">검증 기기</div><div class="val" id="kDev">-</div></div>
+      <div class="kpi"><div class="label">활성 결제권한</div><div class="val" id="kEnt">-</div></div>
+      <div class="kpi"><div class="label">금일 AI 호출</div><div class="val" id="kAi">-</div></div>
+    </div>
+
+    <section class="panel">
+      <h2>📱 등록 앱 버전 · 점검 제어 (Bootstrap Config)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>App ID</th>
+            <th>Package</th>
+            <th>Track</th>
+            <th>Min Ver</th>
+            <th>Latest Ver</th>
+            <th>점검 모드</th>
+            <th>저장</th>
+          </tr>
+        </thead>
+        <tbody id="appsTbody"><tr><td colspan="7">관리자 키를 입력하고 연결하세요.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>📩 최근 고객 문의</h2>
+      <table>
+        <thead>
+          <tr><th>일시</th><th>앱</th><th>이메일</th><th>유형</th><th>내용</th><th>상태</th><th>처리</th></tr>
+        </thead>
+        <tbody id="inqTbody"><tr><td colspan="7">-</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>🗑️ 계정 · 데이터 삭제 요청</h2>
+      <table>
+        <thead>
+          <tr><th>일시</th><th>앱</th><th>이메일</th><th>User ID</th><th>사유</th><th>상태</th><th>처리</th></tr>
+        </thead>
+        <tbody id="delTbody"><tr><td colspan="7">-</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script>
+    const apiInput = document.getElementById("apiUrlInput");
+    const keyInput = document.getElementById("adminKeyInput");
+    const msg = document.getElementById("msg");
+
+    apiInput.value = window.MSL_CONFIG.apiBaseUrl;
+    keyInput.value = sessionStorage.getItem("msl_admin_key") || "";
+
+    function headers() {
+      return {
+        "Content-Type": "application/json",
+        "X-Admin-Key": keyInput.value.trim()
+      };
+    }
+
+    async function apiFetch(path, options = {}) {
+      const base = apiInput.value.trim().replace(/\/$/, "");
+      const res = await fetch(`${base}${path}`, { ...options, headers: { ...headers(), ...(options.headers || {}) } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function loadAll() {
+      sessionStorage.setItem("msl_admin_key", keyInput.value.trim());
+      msg.style.color = "#7C6657";
+      msg.textContent = "데이터를 불러오는 중...";
+      try {
+        const [summary, apps, inquiries, deletions] = await Promise.all([
+          apiFetch("/v1/admin/summary"),
+          apiFetch("/v1/admin/apps"),
+          apiFetch("/v1/admin/inquiries"),
+          apiFetch("/v1/admin/deletion-requests")
+        ]);
+        document.getElementById("kApps").textContent = summary.totalApps;
+        document.getElementById("kInq").textContent = summary.openInquiries;
+        document.getElementById("kDel").textContent = summary.pendingDeletions;
+        document.getElementById("kDev").textContent = summary.verifiedDevices;
+        document.getElementById("kEnt").textContent = summary.activeEntitlements;
+        document.getElementById("kAi").textContent = `${summary.todayAiRequests} (${summary.todayAiTokens} tok)`;
+
+        renderApps(apps);
+        renderInquiries(inquiries);
+        renderDeletions(deletions);
+
+        msg.style.color = "#236F42";
+        msg.textContent = "✓ 최신 운영 데이터를 불러왔습니다.";
+      } catch (err) {
+        msg.style.color = "#B4382B";
+        msg.textContent = `⚠ 연결 실패: ${err.message}`;
+      }
+    }
+
+    function renderApps(apps) {
+      const tbody = document.getElementById("appsTbody");
+      tbody.innerHTML = apps.map((app) => `
+        <tr data-appid="${app.appId}">
+          <td><strong>${app.appId}</strong></td>
+          <td><code>${app.packageName}</code></td>
+          <td><span class="pill ${app.isKidsApp ? "kids" : "game"}">${app.category}</span></td>
+          <td><input class="mini-input" type="number" min="1" value="${app.minVersionCode}" data-field="minVersionCode" /></td>
+          <td><input class="mini-input" type="number" min="1" value="${app.latestVersionCode}" data-field="latestVersionCode" /></td>
+          <td><input type="checkbox" ${app.maintenanceMode ? "checked" : ""} data-field="maintenanceMode" /> 점검중</td>
+          <td><button type="button" class="secondary save-app-btn">저장</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll(".save-app-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const tr = btn.closest("tr");
+          const appId = tr.dataset.appid;
+          const orig = apps.find((a) => a.appId === appId);
+          const payload = {
+            appId: orig.appId,
+            packageName: orig.packageName,
+            signingCertSha256: orig.signingCertSha256,
+            category: orig.category,
+            isKidsApp: orig.isKidsApp,
+            minVersionCode: Number(tr.querySelector('[data-field="minVersionCode"]').value),
+            latestVersionCode: Number(tr.querySelector('[data-field="latestVersionCode"]').value),
+            maintenanceMode: tr.querySelector('[data-field="maintenanceMode"]').checked,
+            maintenanceMessage: orig.maintenanceMessage,
+            storeUrl: orig.storeUrl,
+            config: orig.config
+          };
+          await apiFetch(`/v1/admin/apps/${appId}`, { method: "PUT", body: JSON.stringify(payload) });
+          loadAll();
+        });
+      });
+    }
+
+    function renderInquiries(list) {
+      const tbody = document.getElementById("inqTbody");
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7">접수된 문의가 없습니다.</td></tr>`; return; }
+      tbody.innerHTML = list.map((item) => `
+        <tr>
+          <td>${item.createdAt.slice(0, 16).replace("T", " ")}</td>
+          <td>${item.appId || "-"}</td>
+          <td>${item.email}</td>
+          <td>${item.inquiryType}</td>
+          <td>${item.message.replace(/</g, "&lt;")}</td>
+          <td><span class="pill ${item.status === "RESOLVED" ? "ok" : "warn"}">${item.status}</span></td>
+          <td><button type="button" class="secondary" onclick="resolveInquiry('${item.inquiryId}')">완료</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderDeletions(list) {
+      const tbody = document.getElementById("delTbody");
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7">삭제 요청이 없습니다.</td></tr>`; return; }
+      tbody.innerHTML = list.map((item) => `
+        <tr>
+          <td>${item.createdAt.slice(0, 16).replace("T", " ")}</td>
+          <td>${item.appId}</td>
+          <td>${item.email}</td>
+          <td>${item.userIdentifier || "-"}</td>
+          <td>${(item.reason || "-").replace(/</g, "&lt;")}</td>
+          <td><span class="pill ${item.status === "COMPLETED" ? "ok" : "warn"}">${item.status}</span></td>
+          <td><button type="button" class="secondary" onclick="completeDeletion('${item.requestId}')">파기완료</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.resolveInquiry = async (id) => {
+      await apiFetch(`/v1/admin/inquiries/${id}`, { method: "PATCH", body: JSON.stringify({ status: "RESOLVED", adminNote: "Admin console resolved" }) });
+      loadAll();
+    };
+
+    window.completeDeletion = async (id) => {
+      await apiFetch(`/v1/admin/deletion-requests/${id}`, { method: "PATCH", body: JSON.stringify({ status: "COMPLETED", adminNote: "Data purged" }) });
+      loadAll();
+    };
+
+    document.getElementById("connectBtn").addEventListener("click", loadAll);
+  </script>
+</body>
+</html>

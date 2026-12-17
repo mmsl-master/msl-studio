@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: msl-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/msl_prod}
+    username: ${SPRING_DATASOURCE_USERNAME:msl_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:localpass}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+msl:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:https://msl-studio.com,https://www.msl-studio.com,http://localhost:3000,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-msl-studio-jwt-secret-key-please-change-in-production-32bytes}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:1800}
+    issuer: msl-studio-api
+  admin:
+    api-key: ${ADMIN_API_KEY:dev-msl-admin-key-change-me}
+  dev:
+    allow-mock-integrity: ${MSL_DEV_ALLOW_MOCK_INTEGRITY:false}
+    allow-mock-billing: ${MSL_DEV_ALLOW_MOCK_BILLING:false}
+    allow-mock-ai: ${MSL_DEV_ALLOW_MOCK_AI:false}
+  google:
+    credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+    pubsub-audience: ${GOOGLE_PUBSUB_AUDIENCE:}
+    pubsub-verify-token: ${GOOGLE_PUBSUB_VERIFY_TOKEN:}
+  turnstile:
+    secret-key: ${TURNSTILE_SECRET_KEY:}
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    default-model: ${GEMINI_DEFAULT_MODEL:gemini-2.5-flash}
+    default-daily-quota: ${AI_DEFAULT_DAILY_QUOTA:20}
+    global-daily-alert-threshold: ${AI_GLOBAL_DAILY_ALERT_THRESHOLD:5000}
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    chat-id: ${TELEGRAM_CHAT_ID:}

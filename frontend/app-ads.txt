@@ -1,0 +1,3 @@
+# MSL STUDIO Authorized Digital Sellers for Mobile Apps (app-ads.txt)
+# TODO: Google AdMob 콘솔에서 발급받은 실제 Publisher ID(pub-XXXXXXXXXXXXXXXX)로 교체하세요.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

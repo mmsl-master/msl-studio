@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+backend/.env
+*.key
+*.pem
+*sa.json
+
+# Gradle & Java
+backend/api/.gradle/
+backend/api/build/
+*.class
+*.jar
+!backend/api/gradle/wrapper/gradle-wrapper.jar
+*.war
+*.log
+
+# Reference archives (kept locally)
+ref/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*:Zone.Identifier
+Thumbs.db

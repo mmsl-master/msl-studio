@@ -1,0 +1,25 @@
+# 로컬 개발 전용 Docker Compose (127.0.0.1:5432 PostgreSQL 실행)
+# 사용법: docker compose -f docker-compose.local.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: msl-postgres-local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-msl_prod}
+      - POSTGRES_USER=${POSTGRES_USER:-msl_app}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-localpass}
+      - TZ=Asia/Seoul
+    volumes:
+      - pg_local_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-msl_app} -d ${POSTGRES_DB:-msl_prod}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pg_local_data:
