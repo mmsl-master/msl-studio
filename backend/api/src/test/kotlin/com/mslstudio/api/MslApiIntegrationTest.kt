@@ -33,10 +33,17 @@ class MslApiIntegrationTest {
     private val adminKey = "test-admin-key-12345"
 
     @Test
-    fun `public apps and bootstrap policy work for all 4 real apps`() {
+    fun `public apps and bootstrap policy work for all 5 real apps`() {
         mockMvc.perform(get("/v1/apps"))
             .andExpect(status().isOk)
-            .andExpect(jsonPath("$.length()").value(4))
+            .andExpect(jsonPath("$.length()").value(5))
+
+        // fishroyale has min=1, latest=49 -> versionCode=49 needs no update
+        mockMvc.perform(get("/v1/app/bootstrap").param("appId", "fishroyale").param("versionCode", "49"))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.forceUpdate").value(false))
+            .andExpect(jsonPath("$.recommendedUpdate").value(false))
+            .andExpect(jsonPath("$.config.kidsModeLocked").value(false))
 
         // quizmath has min=2, latest=3 -> versionCode=1 triggers forceUpdate
         mockMvc.perform(get("/v1/app/bootstrap").param("appId", "quizmath").param("versionCode", "1"))
@@ -241,7 +248,7 @@ class MslApiIntegrationTest {
         // Admin summary works
         mockMvc.perform(get("/v1/admin/summary").header("X-Admin-Key", adminKey))
             .andExpect(status().isOk)
-            .andExpect(jsonPath("$.totalApps").value(4))
+            .andExpect(jsonPath("$.totalApps").value(5))
 
         // Admin resolves inquiry & completes deletion
         mockMvc.perform(

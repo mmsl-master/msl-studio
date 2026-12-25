@@ -1,15 +1,16 @@
 # MSL STUDIO — Web · Backend · Google Play Compliance
 
-> **Mind · Story · Life** — `QuizMath`, `QuizWord`, `로지키즈(LogicKids)`, `일당백(Defence)` 4종 앱·게임을 위한 통합 웹 쇼케이스, Kotlin + Spring Boot 3.4 백엔드 API, Google Play 2트랙 컴플라이언스 패키지입니다.
+> **MSL (MSL Studio)** — **1단계 게임 우선 런칭(`피시로얄 / Fish Royale`, `일당백 / Defence`) → 2단계 아이교육용 앱 런칭(`QuizWord`, `QuizMath`, `로지키즈`)** 로드맵 기반 통합 웹 쇼케이스, Kotlin + Spring Boot 3.4 백엔드 API, Google Play 2트랙 컴플라이언스 패키지입니다.
 
-## 1. 등록 앱 라인업 (4종)
+## 1. 등록 앱 라인업 (5종 · 런칭 순서)
 
-| App ID | 앱 이름 | Android 패키지 | 트랙 | 개인정보처리방침 (Zero-JS) |
-|---|---|---|---|---|
-| `quizmath` | QuizMath (어린이 수학 퀴즈) | `com.quizmath.app` | Track B (Kids / 가족 정책) | `/apps/quizmath/privacy.html` |
-| `quizword` | QuizWord (어린이 낱말 퀴즈) | `com.quizword.app` | Track B (Kids / 가족 정책) | `/apps/quizword/privacy.html` |
-| `logikids` | 로지키즈 (LogicKids) | `com.redev.logickids` | Track B (Kids / 가족 정책) | `/apps/logikids/privacy.html` |
-| `defence` | 일당백 (Defence) | `com.redev.ildangbaek` | Track A (13세 이상 게임) | `/apps/defence/privacy.html` |
+| 단계 | App ID | 앱 이름 | Android 패키지 | 트랙 | 개인정보처리방침 (Zero-JS) |
+|---|---|---|---|---|---|
+| 1단계 (게임) | `fishroyale` | 피시로얄 (Fish Royale) | `com.msl.studio.fishroyale` | Track A (13세 이상 게임) | `/apps/fishroyale/privacy.html` |
+| 1단계 (게임) | `defence` | 일당백 (Defence) | `com.redev.ildangbaek` | Track A (13세 이상 게임) | `/apps/defence/privacy.html` |
+| 2단계 (교육) | `quizword` | QuizWord (어린이 낱말 퀴즈) | `com.quizword.app` | Track B (Kids / 가족 정책) | `/apps/quizword/privacy.html` |
+| 2단계 (교육) | `quizmath` | QuizMath (어린이 수학 퀴즈) | `com.quizmath.app` | Track B (Kids / 가족 정책) | `/apps/quizmath/privacy.html` |
+| 2단계 (교육) | `logikids` | 로지키즈 (LogicKids) | `com.redev.logickids` | Track B (Kids / 가족 정책) | `/apps/logikids/privacy.html` |
 
 ---
 
