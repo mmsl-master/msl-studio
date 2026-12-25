@@ -33,10 +33,10 @@ class MslApiIntegrationTest {
     private val adminKey = "test-admin-key-12345"
 
     @Test
-    fun `public apps and bootstrap policy work for all 5 real apps`() {
+    fun `public apps and bootstrap policy work for all 4 real apps`() {
         mockMvc.perform(get("/v1/apps"))
             .andExpect(status().isOk)
-            .andExpect(jsonPath("$.length()").value(5))
+            .andExpect(jsonPath("$.length()").value(4))
 
         // fishroyale has min=1, latest=49 -> versionCode=49 needs no update
         mockMvc.perform(get("/v1/app/bootstrap").param("appId", "fishroyale").param("versionCode", "49"))
@@ -52,8 +52,8 @@ class MslApiIntegrationTest {
             .andExpect(jsonPath("$.recommendedUpdate").value(false))
             .andExpect(jsonPath("$.config.kidsModeLocked").value(true))
 
-        // defence has min=1, latest=23 -> versionCode=20 triggers recommendedUpdate
-        mockMvc.perform(get("/v1/app/bootstrap").param("appId", "defence").param("versionCode", "20"))
+        // fishroyale has min=1, latest=49 -> versionCode=20 triggers recommendedUpdate
+        mockMvc.perform(get("/v1/app/bootstrap").param("appId", "fishroyale").param("versionCode", "20"))
             .andExpect(status().isOk)
             .andExpect(jsonPath("$.forceUpdate").value(false))
             .andExpect(jsonPath("$.recommendedUpdate").value(true))
@@ -152,7 +152,7 @@ class MslApiIntegrationTest {
 
     @Test
     fun `play billing verification and rtdn webhook revocation with idempotency`() {
-        val token = obtainJwt("defence", "dev-hash-defence-001")
+        val token = obtainJwt("fishroyale", "dev-hash-fishroyale-001")
         val purchaseToken = "DEV_MOCK_PURCHASE_REMOVE_ADS_001"
 
         // 1) Verify purchase
@@ -179,7 +179,7 @@ class MslApiIntegrationTest {
         // 3) RTDN voided purchase webhook revokes entitlement
         val rtdnJson = """
             {
-              "packageName": "com.redev.ildangbaek",
+              "packageName": "com.msl.studio.fishroyale",
               "voidedPurchaseNotification": {
                 "purchaseToken": "$purchaseToken"
               }
@@ -227,7 +227,7 @@ class MslApiIntegrationTest {
         val inqBody = mockMvc.perform(
             post("/v1/inquiries")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""{"appId":"logikids","email":"parent@example.com","type":"PARENT_SUPPORT","message":"스크린타임 설정 문의합니다."}""")
+                .content("""{"appId":"quizlogic","email":"parent@example.com","type":"PARENT_SUPPORT","message":"스크린타임 설정 문의합니다."}""")
         )
             .andExpect(status().isCreated)
             .andExpect(jsonPath("$.status").value("RECEIVED"))
@@ -238,7 +238,7 @@ class MslApiIntegrationTest {
         val delBody = mockMvc.perform(
             post("/v1/deletion-requests")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""{"appId":"defence","email":"player@example.com","userIdentifier":"tank-99","reason":"Delete account"}""")
+                .content("""{"appId":"fishroyale","email":"player@example.com","userIdentifier":"shark-99","reason":"Delete account"}""")
         )
             .andExpect(status().isCreated)
             .andExpect(jsonPath("$.status").value("PENDING"))
@@ -248,7 +248,7 @@ class MslApiIntegrationTest {
         // Admin summary works
         mockMvc.perform(get("/v1/admin/summary").header("X-Admin-Key", adminKey))
             .andExpect(status().isOk)
-            .andExpect(jsonPath("$.totalApps").value(5))
+            .andExpect(jsonPath("$.totalApps").value(4))
 
         // Admin resolves inquiry & completes deletion
         mockMvc.perform(

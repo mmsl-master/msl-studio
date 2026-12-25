@@ -20,17 +20,17 @@
       pillarM: "자극적이지 않고 아이와 부모 모두가 안심할 수 있는 콘텐츠 설계",
       pillarS: "3D 동화 감성과 손끝에 감기는 타격감·상호작용을 담은 완성도",
       pillarL: "어른의 통쾌한 휴식부터 아이의 매일 학습 루틴까지 스며드는 앱",
-      gamesTag: "🚀 Phase 1 · 게임 우선 런칭 (Track A)",
+      gamesTag: "🚀 게임 우선 런칭 (Track A)",
       gamesTitle: "1단계: 피시로얄 등 모바일 게임 우선 출시",
       gamesDesc:
-        "귀여운 3D 아기 상어와 10인 오션 아레나를 즐기는 '피시로얄(Fish Royale)'과 성벽 방어 로그라이트 '일당백(Defence)'을 우선 런칭하여 스튜디오의 플레이 완성도를 선보입니다.",
-      gamesP1: "✔ 대표 타이틀: 피시로얄(Fish Royale) · 일당백(Defence)",
+        "귀여운 3D 아기 상어와 10인 오션 아레나를 즐기는 '피시로얄(Fish Royale)'을 우선 런칭하여 스튜디오의 플레이 완성도를 선보입니다.",
+      gamesP1: "✔ 대표 타이틀: 피시로얄(Fish Royale)",
       gamesP2: "✔ Google Play Integrity & Play Billing 서버 검증 적용",
-      kidsTag: "🌱 Phase 2 · 아이교육용 앱 런칭 (Track B)",
+      kidsTag: "🌱 아이교육용 앱 런칭 (Track B)",
       kidsTitle: "2단계: QuizWord · QuizMath 등 교육 앱 순차 출시",
       kidsDesc:
-        "게임 런칭 이후, 4개 국어 낱말 'QuizWord', 동화 공방 수학 'QuizMath', 두뇌 놀이 '로지키즈'까지 — Google Play 가족 정책(Families Policy)과 부모 보호 게이트를 준수한 교육 앱을 순차 선보입니다.",
-      kidsP1: "✔ 대표 타이틀: QuizWord · QuizMath · 로지키즈(LogicKids)",
+        "게임 런칭 이후, 4개 국어 낱말 'QuizWord', 동화 공방 수학 'QuizMath', 두뇌 놀이 '퀴즈로직'까지 — Google Play 가족 정책(Families Policy)과 부모 보호 게이트를 준수한 교육 앱을 순차 선보입니다.",
+      kidsP1: "✔ 대표 타이틀: QuizWord · QuizMath · 퀴즈로직(QuizLogic)",
       kidsP2: "✔ 비맞춤형 G등급 안전 기준 · AD_ID 미수집 · 부모 보호 게이트",
       appsTitle: "런칭 순서별 게임 · 앱 라인업",
       appsDesc: "1단계 우선 런칭 게임부터 2단계 아이교육용 앱까지 — 카드를 클릭하거나 스크롤해 실제 화면과 상세 정보를 확인하세요.",
@@ -52,7 +52,7 @@
       linkDelete: "계정 및 데이터 삭제 요청 페이지",
       formSending: "문의 내용을 안전하게 전송 중입니다…",
       formSentLive: "✓ 문의가 안전하게 접수되었습니다. 빠르게 회신드리겠습니다.",
-      formError: "⚠ 서버 연결에 실패했습니다. support@msl-studio.com으로 메일을 보내주세요."
+      formError: "⚠ 서버 연결에 실패했습니다. 잠시 후 다시 시도해주세요."
     },
     en: {
       navAbout: "About",
@@ -63,34 +63,34 @@
       heroBadge: "✨ MSL (MSL Studio) — Mobile Games & Kids Apps",
       heroTitle: "From Immersive Mobile Games to<br />Warm Kids Educational Apps.",
       heroSubtitle:
-        "MSL (MSL Studio) is a mobile game and app studio. We launch Phase 1 games first — led by Fish Royale and Defence — followed by Phase 2 kids learning apps including QuizWord, QuizMath, and LogicKids.",
+        "MSL (MSL Studio) is a mobile game and app studio. We launch mobile games first — led by Fish Royale — followed by kids learning apps including QuizWord, QuizMath, and QuizLogic.",
       ctaExplore: "Explore Lineup",
       ctaRoadmap: "Launch Roadmap",
       ctaSupport: "Support & Contact",
       scrollHint: "Scroll to unfold the world of MSL",
       aboutTitle: "A Studio Bridging Play and Learning",
       aboutDesc:
-        "Following a clear two-phase launch roadmap, MSL applies fair-play integrity to Phase 1 games (Track A) and strict Google Play Families Policy safety to Phase 2 kids apps (Track B).",
+        "Following a clear launch roadmap, MSL applies fair-play integrity to games (Track A) and strict Google Play Families Policy safety to kids apps (Track B).",
       pillarM: "Thoughtful design focused on calm joy and parent peace of mind",
       pillarS: "Crafted 3D storybook warmth and crisp, tactile gameplay",
       pillarL: "Experiences that fit naturally into quick breaks and daily study routines",
-      gamesTag: "🚀 Phase 1 · Priority Game Launch (Track A)",
-      gamesTitle: "Phase 1: Fish Royale & Action Games First",
+      gamesTag: "🚀 Priority Game Launch (Track A)",
+      gamesTitle: "Fish Royale & Action Games First",
       gamesDesc:
-        "Starting with the 3D ocean battle arena 'Fish Royale' and roguelite wall defense 'One Against a Hundred (Defence)', we lead with polished, high-energy gameplay.",
-      gamesP1: "✔ Featured Titles: Fish Royale · One Against a Hundred (Defence)",
+        "Starting with the 3D ocean battle arena 'Fish Royale', we lead with polished, high-energy gameplay.",
+      gamesP1: "✔ Featured Title: Fish Royale",
       gamesP2: "✔ Google Play Integrity & Play Billing server verification",
-      kidsTag: "🌱 Phase 2 · Kids Education Launch (Track B)",
-      kidsTitle: "Phase 2: QuizWord, QuizMath & Kids Apps Next",
+      kidsTag: "🌱 Kids Education Launch (Track B)",
+      kidsTitle: "QuizWord, QuizMath & Kids Apps Next",
       kidsDesc:
-        "Following our game launch, we roll out QuizWord (4-language vocabulary), QuizMath (storybook math), and LogicKids — offline-friendly and Families Policy compliant.",
-      kidsP1: "✔ Featured Titles: QuizWord · QuizMath · LogicKids",
+        "Following our game launch, we roll out QuizWord (4-language vocabulary), QuizMath (storybook math), and QuizLogic — offline-friendly and Families Policy compliant.",
+      kidsP1: "✔ Featured Titles: QuizWord · QuizMath · QuizLogic",
       kidsP2: "✔ Non-personalized G-rated safety, zero AD_ID & Parental Gates",
-      appsTitle: "MSL Lineup by Launch Phase",
-      appsDesc: "From Phase 1 priority games to Phase 2 kids learning apps — click any card or scroll to inspect screens and features.",
+      appsTitle: "MSL Lineup",
+      appsDesc: "From priority games to kids learning apps — click any card or scroll to inspect screens and features.",
       filterAll: "All",
-      filterGame: "Phase 1 · Games",
-      filterKids: "Phase 2 · Kids",
+      filterGame: "Games",
+      filterKids: "Kids",
       supportTitle: "Parent Guide & Support",
       supportDesc: "Submit app support, parent inquiries, or account deletion requests through our secure API gateway.",
       trustTitle: "Transparent Policies & Fast Care",
@@ -106,7 +106,7 @@
       linkDelete: "Account & Data Deletion Request",
       formSending: "Sending your inquiry securely…",
       formSentLive: "✓ Thank you! Your inquiry has been received.",
-      formError: "⚠ Could not reach API server. Please email support@msl-studio.com."
+      formError: "⚠ Could not reach API server. Please try again later."
     }
   };
 
@@ -198,14 +198,6 @@
 
     el.innerHTML = `
       ${appLinks}
-      <a class="quick-link-item" href="./delete-account.html">
-        <span>🗑️ ${dict.linkDelete}</span>
-        <span>→</span>
-      </a>
-      <a class="quick-link-item" href="mailto:${catalogData.studio.supportEmail || "support@msl-studio.com"}">
-        <span>📧 ${catalogData.studio.supportEmail || "support@msl-studio.com"}</span>
-        <span>→</span>
-      </a>
     `;
   }
 

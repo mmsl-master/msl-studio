@@ -107,6 +107,5 @@ KEY (app_id)
 VALUES
   ('quizmath', 'com.quizmath.app', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'KIDS', TRUE, 2, 3, 'https://play.google.com/store/apps/details?id=com.quizmath.app', '{"kidsModeLocked":true,"adEnabled":true,"adRating":"G","dailyAiQuota":2}'),
   ('quizword', 'com.quizword.app', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'KIDS', TRUE, 1, 5, 'https://play.google.com/store/apps/details?id=com.quizword.app', '{"kidsModeLocked":true,"adEnabled":true,"adRating":"G","dailyAiQuota":20}'),
-  ('logikids', 'com.redev.logickids', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'KIDS', TRUE, 1, 17, 'https://play.google.com/store/apps/details?id=com.redev.logickids', '{"kidsModeLocked":true,"adEnabled":true,"adRating":"G","dailyAiQuota":30}'),
-  ('defence', 'com.redev.ildangbaek', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'GAME', FALSE, 1, 23, 'https://play.google.com/store/apps/details?id=com.redev.ildangbaek', '{"kidsModeLocked":false,"adEnabled":true,"rewardedAdEnabled":true,"dailyAiQuota":30}'),
+  ('quizlogic', 'com.msl.studio.quizlogic', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'KIDS', TRUE, 1, 17, 'https://play.google.com/store/apps/details?id=com.msl.studio.quizlogic', '{"kidsModeLocked":true,"adEnabled":true,"adRating":"G","dailyAiQuota":30}'),
   ('fishroyale', 'com.msl.studio.fishroyale', 'REPLACE_WITH_PLAY_SIGNING_SHA256', 'GAME', FALSE, 1, 49, 'https://play.google.com/store/apps/details?id=com.msl.studio.fishroyale', '{"kidsModeLocked":false,"adEnabled":true,"rewardedAdEnabled":true,"dailyAiQuota":30}');

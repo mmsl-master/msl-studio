@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MSL (MSL Studio) — Mobile Games &amp; Kids Learning Apps</title>
-  <meta name="description" content="MSL (MSL Studio) — 1단계 게임 우선 런칭(피시로얄 · 일당백)과 2단계 아이교육용 앱(QuizWord · QuizMath · 로지키즈)을 제작하는 모바일 스튜디오입니다." />
+  <meta name="description" content="MSL (MSL Studio) — 1단계 게임 우선 런칭(피시로얄)과 2단계 아이교육용 앱(QuizWord · QuizMath · 퀴즈로직)을 제작하는 모바일 스튜디오입니다." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -28,8 +28,6 @@
       <a href="#about" data-i18n="navAbout">스튜디오 소개</a>
       <a href="#roadmap" data-i18n="navRoadmap">런칭 로드맵</a>
       <a href="#apps" data-i18n="navApps">라인업</a>
-      <a href="#support" data-i18n="navSupport">고객지원</a>
-      <a href="./delete-account.html" data-i18n="navDelete">계정 삭제</a>
     </nav>
     <div class="nav-actions">
       <button id="langToggle" class="lang-toggle" type="button">EN</button>
@@ -61,7 +59,6 @@
         <div class="hero-actions">
           <a href="#apps" class="clay-btn clay-btn-primary" data-i18n="ctaExplore">게임 · 앱 라인업 보기</a>
           <a href="#roadmap" class="clay-btn clay-btn-secondary" data-i18n="ctaRoadmap">런칭 로드맵</a>
-          <a href="#support" class="clay-btn clay-btn-secondary" data-i18n="ctaSupport">문의 · 고객지원</a>
         </div>
 
         <div class="scroll-cue">
@@ -102,25 +99,25 @@
 
         <div class="dual-world-grid" id="roadmap">
           <article class="clay-card world-card world-games reveal-up">
-            <span class="world-tag" data-i18n="gamesTag">🚀 Phase 1 · 게임 우선 런칭 (Track A)</span>
+            <span class="world-tag" data-i18n="gamesTag">🚀 게임 우선 런칭 (Track A)</span>
             <h3 data-i18n="gamesTitle">1단계: 피시로얄 등 모바일 게임 우선 출시</h3>
             <p data-i18n="gamesDesc">
-              귀여운 3D 아기 상어와 10인 오션 아레나를 즐기는 '피시로얄(Fish Royale)'과 성벽 방어 로그라이트 '일당백(Defence)'을 우선 런칭하여 스튜디오의 플레이 완성도를 선보입니다.
+              귀여운 3D 아기 상어와 10인 오션 아레나를 즐기는 '피시로얄(Fish Royale)'을 우선 런칭하여 스튜디오의 플레이 완성도를 선보입니다.
             </p>
             <ul class="world-points">
-              <li data-i18n="gamesP1">✔ 대표 타이틀: 피시로얄(Fish Royale) · 일당백(Defence)</li>
+              <li data-i18n="gamesP1">✔ 대표 타이틀: 피시로얄(Fish Royale)</li>
               <li data-i18n="gamesP2">✔ Google Play Integrity &amp; Play Billing 서버 검증 적용</li>
             </ul>
           </article>
 
           <article class="clay-card world-card world-kids reveal-up">
-            <span class="world-tag" data-i18n="kidsTag">🌱 Phase 2 · 아이교육용 앱 런칭 (Track B)</span>
+            <span class="world-tag" data-i18n="kidsTag">🌱 아이교육용 앱 런칭 (Track B)</span>
             <h3 data-i18n="kidsTitle">2단계: QuizWord · QuizMath 등 교육 앱 순차 출시</h3>
             <p data-i18n="kidsDesc">
-              게임 런칭 이후, 4개 국어 낱말 'QuizWord', 동화 공방 수학 'QuizMath', 두뇌 놀이 '로지키즈'까지 — Google Play 가족 정책(Families Policy)과 부모 보호 게이트를 준수한 교육 앱을 순차 선보입니다.
+              게임 런칭 이후, 4개 국어 낱말 'QuizWord', 동화 공방 수학 'QuizMath', 두뇌 놀이 '퀴즈로직'까지 — Google Play 가족 정책(Families Policy)과 부모 보호 게이트를 준수한 교육 앱을 순차 선보입니다.
             </p>
             <ul class="world-points">
-              <li data-i18n="kidsP1">✔ 대표 타이틀: QuizWord · QuizMath · 로지키즈(LogicKids)</li>
+              <li data-i18n="kidsP1">✔ 대표 타이틀: QuizWord · QuizMath · 퀴즈로직(QuizLogic)</li>
               <li data-i18n="kidsP2">✔ 비맞춤형 G등급 안전 기준 · AD_ID 미수집 · 부모 보호 게이트</li>
             </ul>
           </article>
@@ -202,10 +199,9 @@
               <label for="appSlug" data-i18n="formAppLabel">관련 앱 선택</label>
               <select id="appSlug" name="appId" class="clay-input">
                 <option value="fishroyale">피시로얄 (Fish Royale)</option>
-                <option value="defence">일당백 (Defence)</option>
                 <option value="quizword">QuizWord (어린이 낱말 퀴즈)</option>
                 <option value="quizmath">QuizMath (어린이 수학 퀴즈)</option>
-                <option value="logikids">로지키즈 (LogicKids)</option>
+                <option value="quizlogic">퀴즈로직 (QuizLogic)</option>
                 <option value="general">스튜디오 일반 문의 (General)</option>
               </select>
             </div>
@@ -243,16 +239,14 @@
         <strong>MSL STUDIO (엠에스엘)</strong><br />
         <!-- TODO: 실제 사업자 정보 및 D-U-N-S 영문 주소로 교체하세요 -->
         대표자: 임민성 | 사업자등록번호: 000-00-00000 | 통신판매업신고: 제2026-경기수원-0000호<br />
-        주소: Gyeonggi-do, Republic of Korea | 공식 이메일: support@msl-studio.com<br />
+        주소: Gyeonggi-do, Republic of Korea<br />
         © 2026 MSL STUDIO. All rights reserved.
       </div>
       <div class="footer-legal-links">
         <a href="./apps/fishroyale/privacy.html">Fish Royale Privacy</a>
-        <a href="./apps/defence/privacy.html">Defence Privacy</a>
         <a href="./apps/quizword/privacy.html">QuizWord Privacy</a>
         <a href="./apps/quizmath/privacy.html">QuizMath Privacy</a>
-        <a href="./apps/logikids/privacy.html">LogicKids Privacy</a>
-        <a href="./delete-account.html">Delete Account</a>
+        <a href="./apps/quizlogic/privacy.html">QuizLogic Privacy</a>
         <a href="./app-ads.txt">app-ads.txt</a>
         <a href="./admin.html">Admin</a>
       </div>

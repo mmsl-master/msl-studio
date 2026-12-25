@@ -131,25 +131,14 @@ VALUES
     '{"kidsModeLocked": true, "adEnabled": true, "adRating": "G", "dailyAiQuota": 20, "supportedLangs": ["ko", "en", "zh", "ja"], "versionName": "1.1.3"}'::jsonb
   ),
   (
-    'logikids',
-    'com.redev.logickids',
+    'quizlogic',
+    'com.msl.studio.quizlogic',
     'REPLACE_WITH_PLAY_SIGNING_SHA256',
     'KIDS',
     TRUE,
     1,
     17,
-    'https://play.google.com/store/apps/details?id=com.redev.logickids',
+    'https://play.google.com/store/apps/details?id=com.msl.studio.quizlogic',
     '{"kidsModeLocked": true, "adEnabled": true, "adRating": "G", "dailyAiQuota": 30, "parentalGateRequired": true, "versionName": "1.8.5"}'::jsonb
-  ),
-  (
-    'defence',
-    'com.redev.ildangbaek',
-    'REPLACE_WITH_PLAY_SIGNING_SHA256',
-    'GAME',
-    FALSE,
-    1,
-    23,
-    'https://play.google.com/store/apps/details?id=com.redev.ildangbaek',
-    '{"kidsModeLocked": false, "adEnabled": true, "rewardedAdEnabled": true, "dailyAiQuota": 30, "rankingEnabled": true, "versionName": "1.1.4"}'::jsonb
   )
 ON CONFLICT (app_id) DO NOTHING;
