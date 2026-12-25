@@ -42,17 +42,9 @@
       trustTitle: "투명한 정책과 빠른 응답",
       trustDesc:
         "MSL STUDIO는 각 앱의 트랙(게임/유아용 교육)에 맞는 개별 Zero-JS 개인정보처리방침을 운영하며, 모든 문의는 안전하게 저장되어 담당자에게 즉시 전달됩니다.",
-      formAppLabel: "관련 앱 선택",
-      formTypeLabel: "문의 유형",
-      formEmailLabel: "회신 받을 이메일",
-      formMsgLabel: "문의 내용",
-      formSubmit: "문의 보내기",
       privacyBtn: "개인정보처리방침",
       storeBtn: "Google Play",
-      linkDelete: "계정 및 데이터 삭제 요청 페이지",
-      formSending: "문의 내용을 안전하게 전송 중입니다…",
-      formSentLive: "✓ 문의가 안전하게 접수되었습니다. 빠르게 회신드리겠습니다.",
-      formError: "⚠ 서버 연결에 실패했습니다. 잠시 후 다시 시도해주세요."
+      linkDelete: "계정 및 데이터 삭제 요청 페이지"
     },
     en: {
       navAbout: "About",
@@ -92,32 +84,20 @@
       filterGame: "Games",
       filterKids: "Kids",
       supportTitle: "Parent Guide & Support",
-      supportDesc: "Submit app support, parent inquiries, or account deletion requests through our secure API gateway.",
-      trustTitle: "Transparent Policies & Fast Care",
+      supportDesc: "Review each app's privacy policy and account/data deletion guide.",
+      trustTitle: "Transparent Policies & Parent Guide",
       trustDesc:
-        "Every MSL title maintains its own Zero-JS privacy policy matching its audience track, backed by our API server.",
-      formAppLabel: "Select App",
-      formTypeLabel: "Inquiry Type",
-      formEmailLabel: "Your Email",
-      formMsgLabel: "Message",
-      formSubmit: "Send Message",
+        "Every MSL title maintains its own Zero-JS privacy policy matching its audience track.",
       privacyBtn: "Privacy Policy",
       storeBtn: "Google Play",
-      linkDelete: "Account & Data Deletion Request",
-      formSending: "Sending your inquiry securely…",
-      formSentLive: "✓ Thank you! Your inquiry has been received.",
-      formError: "⚠ Could not reach API server. Please try again later."
+      linkDelete: "Account & Data Deletion Request"
     }
   };
 
   let currentLang = "ko";
   let currentFilter = "all";
-  let catalogData = { studio: { apiBaseUrl: window.MSL_CONFIG.apiBaseUrl }, apps: [] };
+  let catalogData = { studio: {}, apps: [] };
   let activeSlug = null;
-
-  function apiBase() {
-    return window.MSL_CONFIG?.apiBaseUrl || catalogData.studio?.apiBaseUrl || "http://localhost:8080";
-  }
 
   function filteredApps() {
     if (currentFilter === "all") return catalogData.apps;
@@ -139,29 +119,8 @@
     updateFilterCounts();
     renderAppCards();
     renderSupportQuickLinks();
-    renderAppSelectOptions();
     if (activeSlug) activateAppBySlug(activeSlug);
     initAnimations();
-    checkApiHealth();
-  }
-
-  async function checkApiHealth() {
-    const badge = document.getElementById("apiStatusBadge");
-    if (!badge) return;
-    try {
-      const res = await fetch(`${apiBase()}/actuator/health`, { method: "GET" });
-      if (res.ok) {
-        badge.classList.add("is-online");
-        badge.classList.remove("is-offline");
-        badge.textContent = "● API Online";
-      } else {
-        throw new Error("Health non-200");
-      }
-    } catch (_) {
-      badge.classList.add("is-offline");
-      badge.classList.remove("is-online");
-      badge.textContent = "○ API Standby";
-    }
   }
 
   function updateFilterCounts() {
@@ -201,23 +160,6 @@
     `;
   }
 
-  function renderAppSelectOptions() {
-    const select = document.getElementById("appSlug");
-    if (!select || catalogData.apps.length === 0) return;
-    const isKo = currentLang === "ko";
-    const currentVal = select.value;
-
-    select.innerHTML =
-      catalogData.apps
-        .map((app) => `<option value="${app.slug}">${isKo ? app.titleKo : app.titleEn}</option>`)
-        .join("") +
-      `<option value="general">${isKo ? "스튜디오 일반 문의 (General)" : "General Studio Inquiry"}</option>`;
-
-    if ([...select.options].some((o) => o.value === currentVal)) {
-      select.value = currentVal;
-    }
-  }
-
   function applyI18n() {
     const dict = I18N[currentLang];
     document.documentElement.lang = currentLang;
@@ -231,7 +173,6 @@
     updateFilterCounts();
     renderAppCards();
     renderSupportQuickLinks();
-    renderAppSelectOptions();
     if (activeSlug) activateAppBySlug(activeSlug);
   }
 
@@ -408,46 +349,6 @@
     });
   }
 
-  function initForm() {
-    const form = document.getElementById("inquiryForm");
-    const feedback = document.getElementById("formFeedback");
-    const submitBtn = document.getElementById("inquirySubmitBtn");
-    if (!form) return;
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const dict = I18N[currentLang];
-      const payload = {
-        appId: form.appId.value,
-        email: form.email.value,
-        type: form.type.value || "GENERAL_INQUIRY",
-        message: form.message.value
-      };
-
-      submitBtn.disabled = true;
-      feedback.style.color = "#7C6657";
-      feedback.textContent = dict.formSending;
-
-      try {
-        const res = await fetch(`${apiBase()}/v1/inquiries`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.message || "API error");
-        feedback.style.color = "#2E7D52";
-        feedback.textContent = `${dict.formSentLive} (ID: ${data.inquiryId?.slice(0, 8) || "OK"})`;
-        form.reset();
-      } catch (_) {
-        feedback.style.color = "#C94B3B";
-        feedback.textContent = dict.formError;
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
   document.getElementById("langToggle")?.addEventListener("click", () => {
     currentLang = currentLang === "ko" ? "en" : "ko";
     applyI18n();
@@ -455,6 +356,5 @@
 
   initLogo3DTilt();
   initFilters();
-  initForm();
   loadCatalog();
 })();

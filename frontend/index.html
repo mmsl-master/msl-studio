@@ -169,64 +169,29 @@
       </div>
     </section>
 
-    <!-- SCENE 4: SUPPORT & API FORM -->
+    <!-- SCENE 4: SUPPORT & POLICIES -->
     <section id="support" class="support-section">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">SUPPORT &amp; TRUST</span>
           <h2 class="section-title" data-i18n="supportTitle">보호자 안내 및 고객지원</h2>
           <p class="section-desc" data-i18n="supportDesc">
-            앱 이용 문의, 보호자 데이터 확인, 계정 삭제 요청은 보안 API 서버를 통해 빠르게 접수·처리됩니다.
+            각 앱의 개인정보처리방침과 계정·데이터 삭제 안내를 확인하실 수 있습니다.
           </p>
         </div>
 
         <div class="support-grid">
           <div class="clay-card support-info">
             <div class="support-info-head">
-              <h3 data-i18n="trustTitle">투명한 정책과 빠른 응답</h3>
-              <span id="apiStatusBadge" class="api-status-badge">API 확인 중…</span>
+              <h3 data-i18n="trustTitle">투명한 정책과 보호자 안내</h3>
             </div>
             <p data-i18n="trustDesc">
-              MSL STUDIO는 각 앱의 트랙(유아용/일반 게임)에 맞는 개별 Zero-JS 개인정보처리방침을 운영하며, 모든 문의는 안전하게 저장되어 담당자에게 즉시 전달됩니다.
+              MSL STUDIO는 각 앱의 트랙(유아용/일반 게임)에 맞는 개별 Zero-JS 개인정보처리방침을 운영하고 있습니다.
             </p>
             <div class="quick-links" id="privacyQuickLinks">
               <!-- Populated dynamically from apps.json -->
             </div>
           </div>
-
-          <form id="inquiryForm" class="clay-card inquiry-form-card">
-            <div class="form-group">
-              <label for="appSlug" data-i18n="formAppLabel">관련 앱 선택</label>
-              <select id="appSlug" name="appId" class="clay-input">
-                <option value="fishroyale">피시로얄 (Fish Royale)</option>
-                <option value="quizword">QuizWord (어린이 낱말 퀴즈)</option>
-                <option value="quizmath">QuizMath (어린이 수학 퀴즈)</option>
-                <option value="quizlogic">퀴즈로직 (QuizLogic)</option>
-                <option value="general">스튜디오 일반 문의 (General)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="inquiryType" data-i18n="formTypeLabel">문의 유형</label>
-              <select id="inquiryType" name="type" class="clay-input">
-                <option value="GENERAL_INQUIRY">일반 문의 / 개선 의견</option>
-                <option value="PARENT_SUPPORT">보호자 안내 / 아동 안전 문의</option>
-                <option value="BILLING_SUPPORT">결제 / 환불 문의</option>
-                <option value="BUG_REPORT">오류 제보</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="userEmail" data-i18n="formEmailLabel">회신 받을 이메일</label>
-              <input id="userEmail" name="email" type="email" required placeholder="parent@example.com" class="clay-input" />
-            </div>
-            <div class="form-group">
-              <label for="message" data-i18n="formMsgLabel">문의 내용</label>
-              <textarea id="message" name="message" rows="4" required placeholder="궁금한 점이나 개선 의견을 남겨주세요." class="clay-input"></textarea>
-            </div>
-            <button id="inquirySubmitBtn" type="submit" class="clay-btn clay-btn-primary" style="width: 100%;" data-i18n="formSubmit">
-              문의 보내기
-            </button>
-            <p id="formFeedback" class="form-feedback" role="status"></p>
-          </form>
         </div>
       </div>
     </section>
@@ -257,7 +222,6 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script src="./js/config.js"></script>
   <script src="./js/main.js"></script>
 </body>
 </html>
